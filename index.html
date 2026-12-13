@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>深轨未来 · 不止于赛场｜青少年运动员成长模拟</title>
+  <meta name="description" content="面向 12–15 岁青少年运动员的互动人生模拟游戏：在学训冲突与升学分叉中提前预知现实体验，探索赛场之外的 9 种多元未来。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="深轨未来 · 不止于赛场｜青少年运动员成长模拟" />
+  <meta property="og:description" content="从 12 岁走向 14 岁：在学训冲突与升学抉择中提前预知现实挑战，探索赛场之外的 9 种多元未来。" />
+  <meta property="og:image" content="sample/1.jpeg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <div class="ambient-bg" id="ambientBg" aria-hidden="true"></div>
+
+    <!-- 顶部导航栏 -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand" id="brandHome" type="button" title="返回首页">
+          <span class="brand-mark">深轨</span><span class="brand-rest">未来</span>
+          <span class="brand-sub">不止于赛场</span>
+        </button>
+
+        <div class="progress-wrap" id="progressWrap" hidden>
+          <span class="progress-label" id="chapterLabel">序章</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-step" id="stepCounter">1 / 9</span>
+        </div>
+
+        <div class="top-actions">
+          <button class="pill-btn" id="backBtn" type="button" hidden title="返回上一幕">← 上一幕</button>
+          <button class="pill-btn accent-outline" id="openAtlasBtn" type="button" title="查看全部 9 种未来职业可能">未来图鉴 <span class="badge-num">9</span></button>
+          <button class="icon-btn" id="resetBtn" type="button" title="重新开始">↻</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 屏幕 1：开场与起点身份选择 -->
+    <main class="screen screen-start" id="startScreen">
+      <section class="hero-card">
+        <div class="hero-visual">
+          <img src="sample/1.jpeg" alt="背着书包、拎着运动鞋站在体校大门前的青少年" class="hero-img" />
+          <div class="hero-visual-overlay"></div>
+          <div class="hero-visual-badge">12–15 岁青少年运动员成长模拟</div>
+        </div>
+
+        <div class="hero-body">
+          <p class="eyebrow">YOUR FUTURE IS BIGGER THAN THE ARENA</p>
+          <h1 class="hero-title">深轨未来<span> · 不止于赛场</span></h1>
+          <p class="hero-desc">
+            训练与考试撞车怎么办？小升初该留校队还是进体校？如果未来不当职业运动员，还能走向哪里？
+            在这里，你将从 <strong>12 岁走向 14 岁</strong>，在每一次选择后<strong>提前预知现实中可能经历的收获与挑战</strong>，并在终章解锁赛场之外的 <strong>9 种人生可能</strong>。
+          </p>
+
+          <div class="resume-banner" id="resumeBanner" hidden>
+            <div class="resume-text">
+              <strong>检测到未完成的成长旅程</strong>
+              <span id="resumeMeta">上次停留在第 1 幕</span>
+            </div>
+            <button class="btn-primary btn-sm" id="resumeBtn" type="button">继续上次体验 →</button>
+          </div>
+
+          <div class="origin-section">
+            <div class="section-head">
+              <h2>选择你的 12 岁起点，开始体验</h2>
+              <span class="section-hint">两条真实背景路线 · 通关后可自由切换重玩</span>
+            </div>
+            <div class="origin-grid" id="originGrid"></div>
+          </div>
+
+          <div class="hero-footer">
+            <button class="btn-ghost" id="heroAtlasBtn" type="button">先逛逛：9 大未来职业图鉴</button>
+            <button class="btn-ghost" id="heroRefBtn" type="button">理论与调研依据</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 屏幕 2：剧情互动主舞台 -->
+    <main class="screen screen-story" id="storyScreen" hidden>
+      <div class="story-shell">
+        <!-- 左侧/上方：完整16:9场景插画与五维属性条 -->
+        <section class="visual-column">
+          <div class="scene-frame" id="sceneFrame">
+            <img id="sceneImg" src="sample/1.jpeg" alt="当前剧情场景插画" class="scene-img" />
+            <div class="scene-meta-overlay">
+              <span class="scene-stage-pill" id="sceneStagePill">序章 · 12 岁</span>
+              <span class="scene-loc-pill" id="sceneLocPill">小学教室</span>
+            </div>
+          </div>
+
+          <!-- 五维模拟属性 HUD -->
+          <div class="hud-panel" aria-label="当前成长属性">
+            <div class="hud-header">
+              <span class="hud-title">成长维度（游戏内模拟）</span>
+              <span class="hud-origin-tag" id="hudOriginTag">城市校队线</span>
+            </div>
+            <div class="hud-grid" id="hudGrid"></div>
+          </div>
+        </section>
+
+        <!-- 右侧/下方：叙事与三选一互动卡片 -->
+        <section class="narrative-column">
+          <article class="story-card" id="storyCard">
+            <h2 class="scene-title" id="sceneTitle">场景标题</h2>
+            <p class="scene-narrative" id="sceneNarrative"></p>
+            <div class="choices-hint">
+              <span>做出你的选择，提前预知接下来可能发生的事</span>
+              <span class="kbd-hint">快捷键 A / B / C</span>
+            </div>
+            <div class="choices-list" id="choicesList"></div>
+          </article>
+        </section>
+      </div>
+
+      <!-- 阶段预知与现实回响弹窗 -->
+      <div class="foresight-backdrop" id="foresightOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="foresightHeadline">
+        <div class="foresight-modal">
+          <div class="foresight-top">
+            <span class="foresight-eyebrow">STAGE FORESIGHT · 现实预知回响</span>
+            <h3 class="foresight-headline" id="foresightHeadline">你的选择回响</h3>
+            <p class="foresight-chosen" id="foresightChosen"></p>
+          </div>
+
+          <div class="delta-strip" id="foresightDeltas"></div>
+
+          <div class="foresight-columns">
+            <div class="foresight-box gain-box">
+              <h4>✦ 可能获得的收获与机会</h4>
+              <p id="foresightGain"></p>
+            </div>
+            <div class="foresight-box risk-box">
+              <h4>⚠ 提前预知的现实挑战</h4>
+              <p id="foresightRisk"></p>
+            </div>
+          </div>
+
+          <div class="foresight-tip" id="foresightTipBox">
+            <span class="tip-badge">体教调研小锦囊</span>
+            <p id="foresightTip"></p>
+          </div>
+
+          <div class="foresight-actions">
+            <button class="btn-ghost" id="rethinkBtn" type="button">↺ 换个选项对比看看</button>
+            <button class="btn-primary" id="continueBtn" type="button">带着这个选择继续前行 →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 屏幕 3：终章成长报告与 9 大未来职业全景 -->
+    <main class="screen screen-ending" id="endingScreen" hidden>
+      <div class="ending-shell">
+        <!-- 1. 阶段成长画像 + 五维雷达图 -->
+        <section class="ending-hero">
+          <div class="ending-hero-text">
+            <p class="eyebrow" id="endingArchetypeEn">CHAPTER 1 ARCHETYPE</p>
+            <h2 class="ending-archetype-title">
+              你的 14 岁成长画像：<span id="endingArchetypeName">规划者</span>
+            </h2>
+            <p class="ending-archetype-badge" id="endingArchetypeBadge"></p>
+            <p class="ending-archetype-summary" id="endingArchetypeSummary"></p>
+            <blockquote class="ending-outro" id="endingOutro"></blockquote>
+            <p class="ending-motto">Your future is bigger than the arena.</p>
+          </div>
+
+          <div class="radar-panel">
+            <div class="radar-wrap" id="radarWrap" aria-label="五维成长雷达图"></div>
+            <div class="radar-legend" id="radarLegend"></div>
+          </div>
+        </section>
+
+        <!-- 2. 主契合未来方向 + 备选推荐 -->
+        <section class="matched-career-section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">FUTURE PATHWAY MATCH · 终章为你点亮的方向</p>
+              <h3 class="section-title">结合你这一路的选择，这条未来道路与你格外契合</h3>
+            </div>
+            <span class="section-hint">点击下方备选方向可即时切换预览</span>
+          </div>
+
+          <div class="spotlight-card" id="spotlightCard"></div>
+
+          <div class="alt-matches-wrap">
+            <h4 class="sub-label">同样向你敞开的高潜力方向</h4>
+            <div class="alt-matches-grid" id="altMatchesGrid"></div>
+          </div>
+        </section>
+
+        <!-- 3. 赛场之外：全部 9 种未来可能全景图鉴 -->
+        <section class="all-careers-section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">EXPLORE ALL 9 FUTURES · 赛场之外的多元可能</p>
+              <h3 class="section-title">到了最后有哪些选择？探索全部 9 条未来职业路径</h3>
+            </div>
+            <span class="section-hint">点击任意卡片，查看升学准备与现实挑战</span>
+          </div>
+          <div class="careers-grid" id="endingCareersGrid"></div>
+        </section>
+
+        <!-- 4. 成长足迹回顾 -->
+        <section class="timeline-section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">DECISION JOURNAL · 你的成长足迹</p>
+              <h3 class="section-title">回顾从 12 岁到 14 岁的每一次抉择</h3>
+            </div>
+          </div>
+          <ol class="journey-timeline" id="journeyTimeline"></ol>
+        </section>
+
+        <!-- 5. 操作区与科学提示 -->
+        <section class="ending-actions-bar">
+          <button class="btn-primary" id="downloadCardBtn" type="button">⬇ 保存我的成长卡片（PNG）</button>
+          <button class="btn-secondary" id="switchOriginBtn" type="button">⇄ 切换另一身份线重玩</button>
+          <button class="btn-ghost" id="replaySameBtn" type="button">↻ 重新体验本路线</button>
+          <button class="btn-ghost" id="endingRefBtn" type="button">📚 查看学术文献与调研依据</button>
+        </section>
+
+        <footer class="disclaimer-box" id="disclaimerBox"></footer>
+      </div>
+    </main>
+
+    <!-- 弹窗：9 大未来职业图鉴（随时可打开） -->
+    <div class="modal-backdrop" id="atlasModal" hidden role="dialog" aria-modal="true" aria-labelledby="atlasModalTitle">
+      <div class="modal-card modal-wide">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">9 CAREER PATHWAYS</p>
+            <h3 id="atlasModalTitle">赛场之外 · 9 大未来职业图鉴</h3>
+          </div>
+          <button class="icon-btn" data-close="atlasModal" type="button" aria-label="关闭">✕</button>
+        </div>
+        <p class="modal-lead">
+          运动员身份可以很重要，但不必成为唯一答案。点击任意方向，提前了解它需要怎样的文化课基础、专业资质与现实考验。
+        </p>
+        <div class="careers-grid" id="atlasModalGrid"></div>
+      </div>
+    </div>
+
+    <!-- 弹窗：单个职业路径深度卡 -->
+    <div class="modal-backdrop" id="careerDetailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="modal-card modal-detail">
+        <button class="icon-btn detail-close" data-close="careerDetailModal" type="button" aria-label="关闭">✕</button>
+        <div class="detail-hero">
+          <img id="detailImg" src="" alt="" />
+          <div class="detail-hero-mask"></div>
+          <div class="detail-hero-info">
+            <span class="detail-cat" id="detailCat"></span>
+            <h3 id="detailTitle"></h3>
+            <p id="detailTagline"></p>
+          </div>
+        </div>
+        <div class="detail-body">
+          <p class="detail-desc" id="detailDesc"></p>
+          <div class="detail-block">
+            <h4>🧭 如果想走向这条路，现在可以提前准备什么？</h4>
+            <ul id="detailPrepList"></ul>
+          </div>
+          <div class="detail-block detail-reality">
+            <h4>⚠ 提前知道的现实门槛与提醒</h4>
+            <p id="detailReality"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 弹窗：5 篇核心文献与调研依据 -->
+    <div class="modal-backdrop" id="refModal" hidden role="dialog" aria-modal="true" aria-labelledby="refModalTitle">
+      <div class="modal-card modal-wide">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">RESEARCH &amp; EVIDENCE</p>
+            <h3 id="refModalTitle">学术文献与本土调研依据</h3>
+          </div>
+          <button class="icon-btn" data-close="refModal" type="button" aria-label="关闭">✕</button>
+        </div>
+        <p class="modal-lead" id="refDisclaimer"></p>
+        <div class="ref-list" id="refList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隐藏 Canvas 用于离线安全导出 PNG 成长分享卡片 -->
+  <canvas id="shareCanvas" width="1080" height="1480" hidden></canvas>
+
+  <script src="game-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
